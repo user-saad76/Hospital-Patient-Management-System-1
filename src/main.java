@@ -85,6 +85,9 @@ public class main {
             ArrayList<Integer>PatientAge= new ArrayList<>();
             ArrayList<String>PatientDisease= new ArrayList<>();
             ArrayList<String>PatientEmergency= new ArrayList<>();
+            ArrayList<String>Doctors= new ArrayList<>();
+
+
             System.out.println("-------------Hospital Patient Management System----------------------");
             System.out.println();
 
@@ -101,7 +104,9 @@ public class main {
             System.out.println("11. Discharge Patient");
             System.out.println("12. Show Admission History");
             System.out.println("13. Exit");
+            System.out.println();
 
+             int doctorCapacity = 0;
             while(true){
                 System.out.print("Enter choice : ");
                 int choice = input.nextInt();
@@ -116,12 +121,134 @@ public class main {
                         int PAge = input.nextInt();
                         PatientAge.add(PAge);
                         input.nextLine();
-                        System.out.print("Enter Disease ");
+                        System.out.println();
+                        System.out.println("You have write your health issue according to this : ");
+                        System.out.println(".Heart diseases");
+                        System.out.println(".Brain & nervous system");
+                        System.out.println(".Skin diseases");
+                        System.out.println(".Diabetes");
+                        System.out.println(".Bones & joints");
+                        System.out.println(".Stomach & digestive system");
+                        System.out.println(".Lungs & respiratory diseases");
+                        System.out.println(".General illnesses");
+                        System.out.println(".Urinary system");
+                        System.out.println(".Cancer");
+                        System.out.println();
+                        System.out.print("Enter Disease : ");
                         String PDisease = input.nextLine();
                         PatientDisease.add(PDisease);
                         System.out.print("Enter Emergency status : ");
                         String PEmergency = input.nextLine();
                         PatientEmergency.add(PEmergency);
+
+                        Doctors.add("Dr Ali - Cardiologist");
+                        Doctors.add("Dr Hassan - Neurologist");
+                        Doctors.add("Dr Javed - Dermatologist");
+                        Doctors.add("Dr Ahmed - Diabetologist");
+                        Doctors.add("Dr Usman - Orthopedic");
+                        Doctors.add("Dr Bilal - Gastroenterologist");
+                        Doctors.add("Dr Hamza - Pulmonologist");
+                        Doctors.add("Dr Salman - General Physician");
+                        Doctors.add("Dr Fahad - Urologist");
+                        Doctors.add("Dr Kamran - Oncologist");
+
+                        if(PEmergency.equalsIgnoreCase("Emergency")){
+                            PatientName.set(0,PName);
+                            if(PDisease.equalsIgnoreCase("Heart diseases")){
+                                  Doctors.get(0);
+                                System.out.println("You have appointed to " + Doctors.get(0));
+
+                            }
+                            else if(PDisease.equalsIgnoreCase("Brain & nervous system")){
+                                   Doctors.get(1);
+                                System.out.println("You have appointed to " + Doctors.get(1));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Skin diseases")){
+                                Doctors.get(2);
+                                System.out.println("You have appointed to " + Doctors.get(2));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Diabetes")){
+                                Doctors.get(3);
+                                System.out.println("You have appointed to " + Doctors.get(3));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Bones & joints")){
+                                Doctors.get(4);
+                                System.out.println("You have appointed to " + Doctors.get(4));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Stomach & digestive system")){
+                                Doctors.get(5);
+                                System.out.println("You have appointed to " + Doctors.get(5));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Lungs & respiratory diseases")){
+                                Doctors.get(6);
+                                System.out.println("You have appointed to " + Doctors.get(6));
+                            }
+                            else if(PDisease.equalsIgnoreCase("General illnesses")){
+                                Doctors.get(7);
+                                System.out.println("You have appointed to " + Doctors.get(7));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Urinary system")){
+                                Doctors.get(8);
+                                System.out.println("You have appointed to " + Doctors.get(8));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Cancer")){
+                                Doctors.get(9);
+                                System.out.println("You have appointed to " + Doctors.get(9));
+                            }
+                            else{
+                                System.out.println("Invaild choice");
+                            }
+
+                        }
+                        else{
+                            if(PDisease.equalsIgnoreCase("Heart diseases")){
+                                Doctors.get(0);
+                                System.out.println("You have appointed to " + Doctors.get(0));
+
+                            }
+                            else if(PDisease.equalsIgnoreCase("Brain & nervous system")){
+                                Doctors.get(1);
+                                System.out.println("You have appointed to " + Doctors.get(1));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Skin diseases")){
+                                Doctors.get(2);
+                                System.out.println("You have appointed to " + Doctors.get(2));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Diabetes")){
+                                Doctors.get(3);
+                                System.out.println("You have appointed to " + Doctors.get(3));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Bones & joints")){
+                                Doctors.get(4);
+                                System.out.println("You have appointed to " + Doctors.get(4));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Stomach & digestive system")){
+                                Doctors.get(5);
+                                System.out.println("You have appointed to " + Doctors.get(5));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Lungs & respiratory diseases")){
+                                Doctors.get(6);
+                                System.out.println("You have appointed to " + Doctors.get(6));
+                            }
+                            else if(PDisease.equalsIgnoreCase("General illnesses")){
+                                Doctors.get(7);
+                                System.out.println("You have appointed to " + Doctors.get(7));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Urinary system")){
+                                Doctors.get(8);
+                                System.out.println("You have appointed to " + Doctors.get(8));
+                            }
+                            else if(PDisease.equalsIgnoreCase("Cancer")){
+                                Doctors.get(9);
+                                System.out.println("You have appointed to " + Doctors.get(9));
+                            }
+                            else{
+                                System.out.println("Invaild choice");
+                            }
+                        }
+
+
+
 
 
 
