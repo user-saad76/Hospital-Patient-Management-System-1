@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.Scanner;
 
 abstract class Person{
@@ -11,14 +12,15 @@ abstract class Person{
 
 }
 class Patient extends Person {
-    private String PatientID;
+    private int PatientID;
     private String Disease;
     private String EmergencyStatus;
     private String AssignedDoctor;
-    private String BedNumber;
-    private String AdmissionStatus;
+    private int BedRow;
+    private int BedColumn;
 
-    Patient(String name,int age,String phoneNumber,String gender,int ID,String PatientID, String Disease,String EmergencyStatus,String AssignedDoctor,String BedNumber, String AdmissionStatus){
+
+    Patient(String name,int age,String phoneNumber,String gender,int ID,int PatientID, String Disease,String EmergencyStatus,String AssignedDoctor, int BedRow,int BedColumn){
         this.name = name;
         this.age = age;
         this.phoneNumber = phoneNumber;
@@ -28,8 +30,8 @@ class Patient extends Person {
         this.Disease = Disease;
         this.EmergencyStatus = EmergencyStatus;
         this.AssignedDoctor = AssignedDoctor;
-        this.BedNumber = BedNumber;
-        this.AdmissionStatus = AdmissionStatus;
+        this.BedRow = BedRow;
+        this.BedColumn = BedColumn;
     }
     void displayPatientInformation(){
         System.out.println("-----------Patient Information-------------");
@@ -43,8 +45,9 @@ class Patient extends Person {
         System.out.println("Disease          : " + Disease);
         System.out.println("Emergency Status : " + EmergencyStatus);
         System.out.println("Assigned Doctor  : " + AssignedDoctor);
-        System.out.println("Bed Number       : " + BedNumber);
-        System.out.println("Admission Status : " + AdmissionStatus);
+        System.out.println("Bed row no       : " + BedRow);
+        System.out.println("Bed column no       : " + BedColumn);
+
 
         System.out.println("-------------------------------------------");
     }
@@ -81,12 +84,25 @@ class Admission{
 public class main {
         public static void main(String[] args) {
             Scanner input = new Scanner(System.in);
-            ArrayList<String>PatientName= new ArrayList<>();
-            ArrayList<Integer>PatientAge= new ArrayList<>();
-            ArrayList<String>PatientDisease= new ArrayList<>();
-            ArrayList<String>PatientEmergency= new ArrayList<>();
+            Random random = new Random();
+            ArrayList<Patient> patients = new ArrayList<>();
+//            ArrayList<Integer>PatientAge= new ArrayList<>();
+//            ArrayList<String>PatientDisease= new ArrayList<>();
+//            ArrayList<String>PatientEmergency= new ArrayList<>();
             ArrayList<String>Doctors= new ArrayList<>();
 
+
+
+            Doctors.add("Dr Ali - Cardiologist");
+            Doctors.add("Dr Hassan - Neurologist");
+            Doctors.add("Dr Javed - Dermatologist");
+            Doctors.add("Dr Ahmed - Diabetologist");
+            Doctors.add("Dr Usman - Orthopedic");
+            Doctors.add("Dr Bilal - Gastroenterologist");
+            Doctors.add("Dr Hamza - Pulmonologist");
+            Doctors.add("Dr Salman - General Physician");
+            Doctors.add("Dr Fahad - Urologist");
+            Doctors.add("Dr Kamran - Oncologist");
 
             System.out.println("-------------Hospital Patient Management System----------------------");
             System.out.println();
@@ -105,8 +121,29 @@ public class main {
             System.out.println("12. Show Admission History");
             System.out.println("13. Exit");
             System.out.println();
+            int wards = 2;
+           int beds = 6;
+            int[][] bed = {
+                    {0, 0, 0, 0, 0, 0},
+                    {0, 0, 0, 0, 0, 0}
+            };
+            int doctorCapacityCount1 = 0;
+            int doctorCapacityCount2 = 0;
+            int doctorCapacityCount3 = 0;
+            int doctorCapacityCount4 = 0;
+            int doctorCapacityCount5 = 0;
+            int doctorCapacityCount6 = 0;
+            int doctorCapacityCount7 = 0;
+            int doctorCapacityCount8 = 0;
+            int doctorCapacityCount9 = 0;
+            int doctorCapacityCount10 = 0;
 
-             int doctorCapacity = 0;
+
+
+
+
+
+             int x = 0;
             while(true){
                 System.out.print("Enter choice : ");
                 int choice = input.nextInt();
@@ -116,11 +153,17 @@ public class main {
                         input.nextLine();
                         System.out.print("Enter patient name : ");
                         String PName = input.nextLine();
-                        PatientName.add(PName);
                         System.out.print("Enter age : ");
                         int PAge = input.nextInt();
-                        PatientAge.add(PAge);
                         input.nextLine();
+                        System.out.print("Enter phone number : ");
+                        String PNumber = input.nextLine();
+                        System.out.print("Enter your gender (Male/Female) : ");
+                        String Pgender = input.nextLine();
+                        int FirstID = random.nextInt(10);
+                        System.out.println("ID : " + FirstID);
+                        int PID = random.nextInt(10);
+                        System.out.println("Patient ID : " + PID);
                         System.out.println();
                         System.out.println("You have write your health issue according to this : ");
                         System.out.println(".Heart diseases");
@@ -136,116 +179,299 @@ public class main {
                         System.out.println();
                         System.out.print("Enter Disease : ");
                         String PDisease = input.nextLine();
-                        PatientDisease.add(PDisease);
                         System.out.print("Enter Emergency status : ");
                         String PEmergency = input.nextLine();
-                        PatientEmergency.add(PEmergency);
 
-                        Doctors.add("Dr Ali - Cardiologist");
-                        Doctors.add("Dr Hassan - Neurologist");
-                        Doctors.add("Dr Javed - Dermatologist");
-                        Doctors.add("Dr Ahmed - Diabetologist");
-                        Doctors.add("Dr Usman - Orthopedic");
-                        Doctors.add("Dr Bilal - Gastroenterologist");
-                        Doctors.add("Dr Hamza - Pulmonologist");
-                        Doctors.add("Dr Salman - General Physician");
-                        Doctors.add("Dr Fahad - Urologist");
-                        Doctors.add("Dr Kamran - Oncologist");
-
-                        if(PEmergency.equalsIgnoreCase("Emergency")){
-                            PatientName.set(0,PName);
                             if(PDisease.equalsIgnoreCase("Heart diseases")){
-                                  Doctors.get(0);
-                                System.out.println("You have appointed to " + Doctors.get(0));
+                                   int DoctorCapacity = 3;
+                                   if(doctorCapacityCount1<DoctorCapacity){
+                                       String confirmDoctor =  Doctors.get(0);
+                                       System.out.println("You have appointed to " +  confirmDoctor);
+                                       for(int i = 0;i<wards;i++){
+                                           System.out.print("Row - " + i  + "  ");
+                                           for(int j = 0;j<beds;j++){
+                                               if(bed[i][j]==0){
+                                                   System.out.print("Available "  + "  ");
+                                               }
+                                               else{
+                                                   System.out.print("Occupied " + "  ");
+                                               }
+                                           }
+                                           System.out.println();
+                                       }
 
+                                     while(true){
+                                         System.out.print("Enter the no of row where which bed you want to occupied: ");
+                                         int row = input.nextInt();
+                                         System.out.print("Enter the no of column where which bed you want to occupied (start with 0) :");
+                                         int column = input.nextInt();
+                                         if(bed[row][column]==0){
+                                             bed[row][column] = 1;
+                                             doctorCapacityCount1++;
+                                             x++;
+                                             Patient p1 = new Patient(PName,PAge,PNumber,Pgender,FirstID,PID,PDisease,PEmergency,confirmDoctor,row,column);
+                                             patients.add(p1);
+                                             System.out.println("You have successfully register");
+                                             break;
+                                         }
+                                         else if(bed[row][column]==1){
+                                             System.out.println("thats bed already occupied");
+                                         }
+                                         else{
+                                             System.out.println("You have enter invalid row or column ,try again");
+                                         }
+                                     }
+
+                                       System.out.println();
+
+
+
+                                   }
+                                   else{
+                                       System.out.println("Please try later already patients appointed");
+                                   }
                             }
                             else if(PDisease.equalsIgnoreCase("Brain & nervous system")){
-                                   Doctors.get(1);
-                                System.out.println("You have appointed to " + Doctors.get(1));
+                                int DoctorCapacity = 3;
+                                if(doctorCapacityCount2<DoctorCapacity){
+                                    String confirmDoctor = Doctors.get(1);
+                                    System.out.println("You have appointed to " + confirmDoctor);
+                                    for(int i = 0;i<wards;i++){
+                                        System.out.print("Row - " + i);
+                                        for(int j = 0;j<beds;j++){
+                                            if(bed[i][j]==0){
+                                                System.out.print("Available "  + "  ");
+                                            }
+                                            else{
+                                                System.out.print("Occupied " + "  ");
+                                            }
+                                        }
+                                        System.out.println();
+                                    }
+                                    System.out.println("You have successfully register");
+                                    doctorCapacityCount2++;
+                                    x++;
+                                }
+                                else{
+                                    System.out.println("Please try later already patients appointed");
+                                }
                             }
                             else if(PDisease.equalsIgnoreCase("Skin diseases")){
-                                Doctors.get(2);
-                                System.out.println("You have appointed to " + Doctors.get(2));
+                                int DoctorCapacity = 5;
+                                if(doctorCapacityCount3<DoctorCapacity){
+                                    String confirmDoctor = Doctors.get(2);
+                                    System.out.println("You have appointed to " + confirmDoctor);
+                                    for(int i = 0;i<wards;i++){
+                                        System.out.print("Row - " + i);
+                                        for(int j = 0;j<beds;j++){
+                                            if(bed[i][j]==0){
+                                                System.out.print("Available "  + "  ");
+                                            }
+                                            else{
+                                                System.out.print("Occupied " + "  ");
+                                            }
+                                        }
+                                        System.out.println();
+                                    }
+                                    System.out.println("You have successfully register");
+                                    doctorCapacityCount3++;
+                                    x++;
+                                }
+                                else{
+                                    System.out.println("Please try later already patients appointed");
+                                }
+
                             }
                             else if(PDisease.equalsIgnoreCase("Diabetes")){
-                                Doctors.get(3);
-                                System.out.println("You have appointed to " + Doctors.get(3));
+                                int DoctorCapacity = 4;
+                                if(doctorCapacityCount4<DoctorCapacity){
+                                    String confirmDoctor = Doctors.get(3);
+                                    System.out.println("You have appointed to " + confirmDoctor);
+                                    for(int i = 0;i<wards;i++){
+                                        System.out.print("Row - " + i);
+                                        for(int j = 0;j<beds;j++){
+                                            if(bed[i][j]==0){
+                                                System.out.print("Available "  + "  ");
+                                            }
+                                            else{
+                                                System.out.print("Occupied " + "  ");
+                                            }
+                                        }
+                                        System.out.println();
+                                    }
+                                    System.out.println("You have successfully register");
+                                    doctorCapacityCount4++;
+                                    x++;
+                                }
+                                else{
+                                    System.out.println("Please try later already patients appointed");
+                                }
+
                             }
                             else if(PDisease.equalsIgnoreCase("Bones & joints")){
-                                Doctors.get(4);
-                                System.out.println("You have appointed to " + Doctors.get(4));
+                                int DoctorCapacity = 4;
+
+                                if(doctorCapacityCount5<DoctorCapacity){
+                                    String confirmDoctor = Doctors.get(4);
+                                    System.out.println("You have appointed to " + confirmDoctor);
+                                    for(int i = 0;i<wards;i++){
+                                        System.out.print("Row - " + i);
+                                        for(int j = 0;j<beds;j++){
+                                            if(bed[i][j]==0){
+                                                System.out.print("Available "  + "  ");
+                                            }
+                                            else{
+                                                System.out.print("Occupied " + "  ");
+                                            }
+                                        }
+                                        System.out.println();
+                                    }
+                                    System.out.println("You have successfully register");
+                                    doctorCapacityCount5++;
+                                    x++;
+                                }
+                                else{
+                                    System.out.println("Please try later already patients appointed");
+                                }
+
                             }
                             else if(PDisease.equalsIgnoreCase("Stomach & digestive system")){
-                                Doctors.get(5);
-                                System.out.println("You have appointed to " + Doctors.get(5));
+                                int DoctorCapacity = 5;
+                                if(doctorCapacityCount6<DoctorCapacity){
+                                    String confirmDoctor = Doctors.get(5);
+                                    System.out.println("You have appointed to " + confirmDoctor);
+                                    for(int i = 0;i<wards;i++){
+                                        System.out.print("Row - " + i);
+                                        for(int j = 0;j<beds;j++){
+                                            if(bed[i][j]==0){
+                                                System.out.print("Available "  + "  ");
+                                            }
+                                            else{
+                                                System.out.print("Occupied " + "  ");
+                                            }
+                                        }
+                                        System.out.println();
+                                    }
+                                    System.out.println("You have successfully register");
+                                    doctorCapacityCount6++;
+                                    x++;
+                                }
+                                else{
+                                    System.out.println("Please try later already patients appointed");
+                                }
                             }
                             else if(PDisease.equalsIgnoreCase("Lungs & respiratory diseases")){
-                                Doctors.get(6);
-                                System.out.println("You have appointed to " + Doctors.get(6));
+                                int DoctorCapacity = 3;
+                                if(doctorCapacityCount7<DoctorCapacity){
+                                    String confirmDoctor = Doctors.get(6);
+                                    System.out.println("You have appointed to " + confirmDoctor);
+                                    for(int i = 0;i<wards;i++){
+                                        System.out.print("Row - " + i);
+                                        for(int j = 0;j<beds;j++){
+                                            if(bed[i][j]==0){
+                                                System.out.print("Available "  + "  ");
+                                            }
+                                            else{
+                                                System.out.print("Occupied " + "  ");
+                                            }
+                                        }
+                                        System.out.println();
+                                    }
+                                    System.out.println("You have successfully register");
+                                    doctorCapacityCount7++;
+                                    x++;
+                                }
+                                else{
+                                    System.out.println("Please try later already patients appointed");
+                                }
                             }
                             else if(PDisease.equalsIgnoreCase("General illnesses")){
-                                Doctors.get(7);
-                                System.out.println("You have appointed to " + Doctors.get(7));
+                                int DoctorCapacity = 5;
+                                if(doctorCapacityCount8<DoctorCapacity){
+                                    String confirmDoctor = Doctors.get(7);
+                                    System.out.println("You have appointed to " + confirmDoctor);
+                                    for(int i = 0;i<wards;i++){
+                                        System.out.print("Row - " + i);
+                                        for(int j = 0;j<beds;j++){
+                                            if(bed[i][j]==0){
+                                                System.out.print("Available "  + "  ");
+                                            }
+                                            else{
+                                                System.out.print("Occupied " + "  ");
+                                            }
+                                        }
+                                        System.out.println();
+                                    }
+                                    System.out.println("You have successfully register");
+                                    doctorCapacityCount8++;
+                                    x++;
+                                }
+                                else{
+                                    System.out.println("Please try later already patients appointed");
+                                }
                             }
                             else if(PDisease.equalsIgnoreCase("Urinary system")){
-                                Doctors.get(8);
-                                System.out.println("You have appointed to " + Doctors.get(8));
+                                int DoctorCapacity = 4;
+                                if(doctorCapacityCount9<DoctorCapacity){
+                                    String confirmDoctor = Doctors.get(8);
+                                    System.out.println("You have appointed to " + confirmDoctor);
+                                    for(int i = 0;i<wards;i++){
+                                        System.out.print("Row - " + i);
+                                        for(int j = 0;j<beds;j++){
+                                            if(bed[i][j]==0){
+                                                System.out.print("Available "  + "  ");
+                                            }
+                                            else{
+                                                System.out.print("Occupied " + "  ");
+                                            }
+                                        }
+                                        System.out.println();
+                                    }
+                                    System.out.println("You have successfully register");
+                                    doctorCapacityCount9++;
+                                    x++;
+                                }
+                                else{
+                                    System.out.println("Please try later already patients appointed");
+                                }
                             }
                             else if(PDisease.equalsIgnoreCase("Cancer")){
-                                Doctors.get(9);
-                                System.out.println("You have appointed to " + Doctors.get(9));
+                                int DoctorCapacity = 3;
+                                if(doctorCapacityCount10<DoctorCapacity){
+                                    String confirmDoctor = Doctors.get(9);
+                                    System.out.println("You have appointed to " + confirmDoctor);
+                                    for(int i = 0;i<wards;i++){
+                                        System.out.print("Row - " + i);
+                                        for(int j = 0;j<beds;j++){
+                                            if(bed[i][j]==0){
+                                                System.out.print("Available "  + "  ");
+                                            }
+                                            else{
+                                                System.out.print("Occupied " + "  ");
+                                            }
+                                        }
+                                        System.out.println();
+                                    }
+                                    System.out.println("You have successfully register");
+                                    doctorCapacityCount10++;
+                                    x++;
+                                }
+                                else{
+                                    System.out.println("Please try later already patients appointed");
+                                }
                             }
                             else{
                                 System.out.println("Invaild choice");
                             }
 
-                        }
-                        else{
-                            if(PDisease.equalsIgnoreCase("Heart diseases")){
-                                Doctors.get(0);
-                                System.out.println("You have appointed to " + Doctors.get(0));
 
-                            }
-                            else if(PDisease.equalsIgnoreCase("Brain & nervous system")){
-                                Doctors.get(1);
-                                System.out.println("You have appointed to " + Doctors.get(1));
-                            }
-                            else if(PDisease.equalsIgnoreCase("Skin diseases")){
-                                Doctors.get(2);
-                                System.out.println("You have appointed to " + Doctors.get(2));
-                            }
-                            else if(PDisease.equalsIgnoreCase("Diabetes")){
-                                Doctors.get(3);
-                                System.out.println("You have appointed to " + Doctors.get(3));
-                            }
-                            else if(PDisease.equalsIgnoreCase("Bones & joints")){
-                                Doctors.get(4);
-                                System.out.println("You have appointed to " + Doctors.get(4));
-                            }
-                            else if(PDisease.equalsIgnoreCase("Stomach & digestive system")){
-                                Doctors.get(5);
-                                System.out.println("You have appointed to " + Doctors.get(5));
-                            }
-                            else if(PDisease.equalsIgnoreCase("Lungs & respiratory diseases")){
-                                Doctors.get(6);
-                                System.out.println("You have appointed to " + Doctors.get(6));
-                            }
-                            else if(PDisease.equalsIgnoreCase("General illnesses")){
-                                Doctors.get(7);
-                                System.out.println("You have appointed to " + Doctors.get(7));
-                            }
-                            else if(PDisease.equalsIgnoreCase("Urinary system")){
-                                Doctors.get(8);
-                                System.out.println("You have appointed to " + Doctors.get(8));
-                            }
-                            else if(PDisease.equalsIgnoreCase("Cancer")){
-                                Doctors.get(9);
-                                System.out.println("You have appointed to " + Doctors.get(9));
-                            }
-                            else{
-                                System.out.println("Invaild choice");
-                            }
-                        }
+
+
+
+
+
+
+
 
 
 
