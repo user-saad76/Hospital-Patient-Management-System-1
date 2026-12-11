@@ -52,31 +52,37 @@ class Patient extends Person {
         System.out.println("-------------------------------------------");
     }
 
+    String getAppointedDoctor(){
+        return AssignedDoctor;
+    }
+    String getEmergencyStatus(){
+        return EmergencyStatus;
+    }
 
 }
-class Doctor{
-    private int DoctorID;
-    private String name;
-    private String Specialization;
-    private int MaximumPatientCapacity;
-    private int CurrentlyAssignedPatients;
-
-}
-class Bed{
-    private int BedID;
-    private int WardNumber;
-    private int BedNumber;
-    private int AvailabilityStatus;
-}
-class Admission{
-    private int AdmissionID;
-    private String Patient;
-    private String AssignedDoctor;
-    private int WardNumber;
-    private int BedNumber;
-    private String AdmissionDate;
-    private String DischargeStatus;
-}
+//class Doctor{
+//    private int DoctorID;
+//    private String name;
+//    private String Specialization;
+//    private int MaximumPatientCapacity;
+//    private int CurrentlyAssignedPatients;
+//
+//}
+//class Bed{
+//    private int BedID;
+//    private int WardNumber;
+//    private int BedNumber;
+//    private int AvailabilityStatus;
+//}
+//class Admission{
+//    private int AdmissionID;
+//    private String Patient;
+//    private String AssignedDoctor;
+//    private int WardNumber;
+//    private int BedNumber;
+//    private String AdmissionDate;
+//    private String DischargeStatus;
+//}
 
 
 
@@ -93,16 +99,16 @@ public class main {
 
 
 
-            Doctors.add("Dr Ali - Cardiologist");
-            Doctors.add("Dr Hassan - Neurologist");
-            Doctors.add("Dr Javed - Dermatologist");
-            Doctors.add("Dr Ahmed - Diabetologist");
-            Doctors.add("Dr Usman - Orthopedic");
-            Doctors.add("Dr Bilal - Gastroenterologist");
-            Doctors.add("Dr Hamza - Pulmonologist");
-            Doctors.add("Dr Salman - General Physician");
-            Doctors.add("Dr Fahad - Urologist");
-            Doctors.add("Dr Kamran - Oncologist");
+            Doctors.add(0,"Dr Ali - Cardiologist");
+            Doctors.add(1,"Dr Hassan - Neurologist");
+            Doctors.add(2,"Dr Javed - Dermatologist");
+            Doctors.add(3,"Dr Ahmed - Diabetologist");
+            Doctors.add(4,"Dr Usman - Orthopedic");
+            Doctors.add(5,"Dr Bilal - Gastroenterologist");
+            Doctors.add(6,"Dr Hamza - Pulmonologist");
+            Doctors.add(7,"Dr Salman - General Physician");
+            Doctors.add(8,"Dr Fahad - Urologist");
+            Doctors.add(9,"Dr Kamran - Oncologist");
 
             System.out.println("-------------Hospital Patient Management System----------------------");
             System.out.println();
@@ -179,7 +185,7 @@ public class main {
                         System.out.println();
                         System.out.print("Enter Disease : ");
                         String PDisease = input.nextLine();
-                        System.out.print("Enter Emergency status : ");
+                        System.out.print("Enter Emergency status (low/Medium/High) : ");
                         String PEmergency = input.nextLine();
 
                             if(PDisease.equalsIgnoreCase("Heart diseases")){
@@ -203,8 +209,16 @@ public class main {
                                      while(true){
                                          System.out.print("Enter the no of row where which bed you want to occupied: ");
                                          int row = input.nextInt();
+                                         if(row>1){
+                                             System.out.println("Enter the no of row again because you have enter invalid no of row ,Please enter according to availability");
+                                             break;
+                                         }
                                          System.out.print("Enter the no of column where which bed you want to occupied (start with 0) :");
                                          int column = input.nextInt();
+                                         if(column>6){
+                                             System.out.println("Enter the no of column again because you have enter invalid no of column ,Please enter according to availability");
+                                             break;
+                                         }
                                          if(bed[row][column]==0){
                                              bed[row][column] = 1;
                                              doctorCapacityCount1++;
@@ -237,7 +251,7 @@ public class main {
                                     String confirmDoctor = Doctors.get(1);
                                     System.out.println("You have appointed to " + confirmDoctor);
                                     for(int i = 0;i<wards;i++){
-                                        System.out.print("Row - " + i);
+                                        System.out.print("Row - " + i  + "  ");
                                         for(int j = 0;j<beds;j++){
                                             if(bed[i][j]==0){
                                                 System.out.print("Available "  + "  ");
@@ -245,12 +259,44 @@ public class main {
                                             else{
                                                 System.out.print("Occupied " + "  ");
                                             }
+                                            System.out.println();
                                         }
-                                        System.out.println();
+
                                     }
-                                    System.out.println("You have successfully register");
-                                    doctorCapacityCount2++;
-                                    x++;
+//                                    System.out.println("You have successfully register");
+//                                    doctorCapacityCount2++;
+//                                    x++;
+                                    while(true){
+                                        System.out.print("Enter the no of row where which bed you want to occupied: ");
+                                        int row = input.nextInt();
+                                        if(row>1){
+                                            System.out.println("Enter the no of row again because you have enter invalid no of row ,Please enter according to availability");
+                                            break;
+                                        }
+                                        System.out.print("Enter the no of column where which bed you want to occupied (start with 0) :");
+                                        int column = input.nextInt();
+                                        if(column>6){
+                                            System.out.println("Enter the no of column again because you have enter invalid no of column ,Please enter according to availability");
+                                            break;
+                                        }
+                                        if(bed[row][column]==0){
+                                            bed[row][column] = 1;
+                                            doctorCapacityCount2++;
+                                            x++;
+                                            Patient p1 = new Patient(PName,PAge,PNumber,Pgender,FirstID,PID,PDisease,PEmergency,confirmDoctor,row,column);
+                                            patients.add(p1);
+                                            System.out.println("You have successfully register");
+                                            break;
+                                        }
+                                        else if(bed[row][column]==1){
+                                            System.out.println("thats bed already occupied");
+                                        }
+                                        else{
+                                            System.out.println("You have enter invalid row or column ,try again");
+                                        }
+                                    }
+
+                                    System.out.println();
                                 }
                                 else{
                                     System.out.println("Please try later already patients appointed");
@@ -262,7 +308,7 @@ public class main {
                                     String confirmDoctor = Doctors.get(2);
                                     System.out.println("You have appointed to " + confirmDoctor);
                                     for(int i = 0;i<wards;i++){
-                                        System.out.print("Row - " + i);
+                                        System.out.print("Row - " + i  + "  ");
                                         for(int j = 0;j<beds;j++){
                                             if(bed[i][j]==0){
                                                 System.out.print("Available "  + "  ");
@@ -273,9 +319,37 @@ public class main {
                                         }
                                         System.out.println();
                                     }
-                                    System.out.println("You have successfully register");
-                                    doctorCapacityCount3++;
-                                    x++;
+                                    while(true){
+                                        System.out.print("Enter the no of row where which bed you want to occupied: ");
+                                        int row = input.nextInt();
+                                        if(row>1){
+                                            System.out.println("Enter the no of row again because you have enter invalid no of row ,Please enter according to availability");
+                                            break;
+                                        }
+                                        System.out.print("Enter the no of column where which bed you want to occupied (start with 0) :");
+                                        int column = input.nextInt();
+                                        if(column>6){
+                                            System.out.println("Enter the no of column again because you have enter invalid no of column ,Please enter according to availability");
+                                            break;
+                                        }
+                                        if(bed[row][column]==0){
+                                            bed[row][column] = 1;
+                                            doctorCapacityCount3++;
+                                            x++;
+                                            Patient p1 = new Patient(PName,PAge,PNumber,Pgender,FirstID,PID,PDisease,PEmergency,confirmDoctor,row,column);
+                                            patients.add(p1);
+                                            System.out.println("You have successfully register");
+                                            break;
+                                        }
+                                        else if(bed[row][column]==1){
+                                            System.out.println("thats bed already occupied");
+                                        }
+                                        else{
+                                            System.out.println("You have enter invalid row or column ,try again");
+                                        }
+                                    }
+
+                                    System.out.println();
                                 }
                                 else{
                                     System.out.println("Please try later already patients appointed");
@@ -288,7 +362,7 @@ public class main {
                                     String confirmDoctor = Doctors.get(3);
                                     System.out.println("You have appointed to " + confirmDoctor);
                                     for(int i = 0;i<wards;i++){
-                                        System.out.print("Row - " + i);
+                                        System.out.print("Row - " + i  + "  ");
                                         for(int j = 0;j<beds;j++){
                                             if(bed[i][j]==0){
                                                 System.out.print("Available "  + "  ");
@@ -299,9 +373,37 @@ public class main {
                                         }
                                         System.out.println();
                                     }
-                                    System.out.println("You have successfully register");
-                                    doctorCapacityCount4++;
-                                    x++;
+                                    while(true){
+                                        System.out.print("Enter the no of row where which bed you want to occupied: ");
+                                        int row = input.nextInt();
+                                        if(row>1){
+                                            System.out.println("Enter the no of row again because you have enter invalid no of row ,Please enter according to availability");
+                                            break;
+                                        }
+                                        System.out.print("Enter the no of column where which bed you want to occupied (start with 0) :");
+                                        int column = input.nextInt();
+                                        if(column>6){
+                                            System.out.println("Enter the no of column again because you have enter invalid no of column ,Please enter according to availability");
+                                            break;
+                                        }
+                                        if(bed[row][column]==0){
+                                            bed[row][column] = 1;
+                                            doctorCapacityCount4++;
+                                            x++;
+                                            Patient p1 = new Patient(PName,PAge,PNumber,Pgender,FirstID,PID,PDisease,PEmergency,confirmDoctor,row,column);
+                                            patients.add(p1);
+                                            System.out.println("You have successfully register");
+                                            break;
+                                        }
+                                        else if(bed[row][column]==1){
+                                            System.out.println("thats bed already occupied");
+                                        }
+                                        else{
+                                            System.out.println("You have enter invalid row or column ,try again");
+                                        }
+                                    }
+
+                                    System.out.println();
                                 }
                                 else{
                                     System.out.println("Please try later already patients appointed");
@@ -315,7 +417,7 @@ public class main {
                                     String confirmDoctor = Doctors.get(4);
                                     System.out.println("You have appointed to " + confirmDoctor);
                                     for(int i = 0;i<wards;i++){
-                                        System.out.print("Row - " + i);
+                                        System.out.print("Row - " + i  + "  ");
                                         for(int j = 0;j<beds;j++){
                                             if(bed[i][j]==0){
                                                 System.out.print("Available "  + "  ");
@@ -326,9 +428,37 @@ public class main {
                                         }
                                         System.out.println();
                                     }
-                                    System.out.println("You have successfully register");
-                                    doctorCapacityCount5++;
-                                    x++;
+                                    while(true){
+                                        System.out.print("Enter the no of row where which bed you want to occupied: ");
+                                        int row = input.nextInt();
+                                        if(row>1){
+                                            System.out.println("Enter the no of row again because you have enter invalid no of row ,Please enter according to availability");
+                                            break;
+                                        }
+                                        System.out.print("Enter the no of column where which bed you want to occupied (start with 0) :");
+                                        int column = input.nextInt();
+                                        if(column>6){
+                                            System.out.println("Enter the no of column again because you have enter invalid no of column ,Please enter according to availability");
+                                            break;
+                                        }
+                                        if(bed[row][column]==0){
+                                            bed[row][column] = 1;
+                                            doctorCapacityCount5++;
+                                            x++;
+                                            Patient p1 = new Patient(PName,PAge,PNumber,Pgender,FirstID,PID,PDisease,PEmergency,confirmDoctor,row,column);
+                                            patients.add(p1);
+                                            System.out.println("You have successfully register");
+                                            break;
+                                        }
+                                        else if(bed[row][column]==1){
+                                            System.out.println("thats bed already occupied");
+                                        }
+                                        else{
+                                            System.out.println("You have enter invalid row or column ,try again");
+                                        }
+                                    }
+
+                                    System.out.println();
                                 }
                                 else{
                                     System.out.println("Please try later already patients appointed");
@@ -341,7 +471,7 @@ public class main {
                                     String confirmDoctor = Doctors.get(5);
                                     System.out.println("You have appointed to " + confirmDoctor);
                                     for(int i = 0;i<wards;i++){
-                                        System.out.print("Row - " + i);
+                                        System.out.print("Row - " + i  + "  ");
                                         for(int j = 0;j<beds;j++){
                                             if(bed[i][j]==0){
                                                 System.out.print("Available "  + "  ");
@@ -352,9 +482,35 @@ public class main {
                                         }
                                         System.out.println();
                                     }
-                                    System.out.println("You have successfully register");
-                                    doctorCapacityCount6++;
-                                    x++;
+                                    while(true){
+                                        System.out.print("Enter the no of row where which bed you want to occupied: ");
+                                        int row = input.nextInt();
+                                        if(row>1){
+                                            break;
+                                        }
+                                        System.out.print("Enter the no of column where which bed you want to occupied (start with 0) :");
+                                        int column = input.nextInt();
+                                        if(column>6){
+                                            break;
+                                        }
+                                        if(bed[row][column]==0){
+                                            bed[row][column] = 1;
+                                            doctorCapacityCount6++;
+                                            x++;
+                                            Patient p1 = new Patient(PName,PAge,PNumber,Pgender,FirstID,PID,PDisease,PEmergency,confirmDoctor,row,column);
+                                            patients.add(p1);
+                                            System.out.println("You have successfully register");
+                                            break;
+                                        }
+                                        else if(bed[row][column]==1){
+                                            System.out.println("thats bed already occupied");
+                                        }
+                                        else{
+                                            System.out.println("You have enter invalid row or column ,try again");
+                                        }
+                                    }
+
+                                    System.out.println();
                                 }
                                 else{
                                     System.out.println("Please try later already patients appointed");
@@ -366,7 +522,7 @@ public class main {
                                     String confirmDoctor = Doctors.get(6);
                                     System.out.println("You have appointed to " + confirmDoctor);
                                     for(int i = 0;i<wards;i++){
-                                        System.out.print("Row - " + i);
+                                        System.out.print("Row - " + i  + "  ");
                                         for(int j = 0;j<beds;j++){
                                             if(bed[i][j]==0){
                                                 System.out.print("Available "  + "  ");
@@ -377,9 +533,35 @@ public class main {
                                         }
                                         System.out.println();
                                     }
-                                    System.out.println("You have successfully register");
-                                    doctorCapacityCount7++;
-                                    x++;
+                                    while(true){
+                                        System.out.print("Enter the no of row where which bed you want to occupied: ");
+                                        int row = input.nextInt();
+                                        if(row<1){
+                                            break;
+                                        }
+                                        System.out.print("Enter the no of column where which bed you want to occupied (start with 0) :");
+                                        int column = input.nextInt();
+                                        if(column<6){
+                                            break;
+                                        }
+                                        if(bed[row][column]==0){
+                                            bed[row][column] = 1;
+                                            doctorCapacityCount7++;
+                                            x++;
+                                            Patient p1 = new Patient(PName,PAge,PNumber,Pgender,FirstID,PID,PDisease,PEmergency,confirmDoctor,row,column);
+                                            patients.add(p1);
+                                            System.out.println("You have successfully register");
+                                            break;
+                                        }
+                                        else if(bed[row][column]==1){
+                                            System.out.println("thats bed already occupied");
+                                        }
+                                        else{
+                                            System.out.println("You have enter invalid row or column ,try again");
+                                        }
+                                    }
+
+                                    System.out.println();
                                 }
                                 else{
                                     System.out.println("Please try later already patients appointed");
@@ -391,7 +573,7 @@ public class main {
                                     String confirmDoctor = Doctors.get(7);
                                     System.out.println("You have appointed to " + confirmDoctor);
                                     for(int i = 0;i<wards;i++){
-                                        System.out.print("Row - " + i);
+                                        System.out.print("Row - " + i  + "  ");
                                         for(int j = 0;j<beds;j++){
                                             if(bed[i][j]==0){
                                                 System.out.print("Available "  + "  ");
@@ -402,9 +584,29 @@ public class main {
                                         }
                                         System.out.println();
                                     }
-                                    System.out.println("You have successfully register");
-                                    doctorCapacityCount8++;
-                                    x++;
+                                    while(true){
+                                        System.out.print("Enter the no of row where which bed you want to occupied: ");
+                                        int row = input.nextInt();
+                                        System.out.print("Enter the no of column where which bed you want to occupied (start with 0) :");
+                                        int column = input.nextInt();
+                                        if(bed[row][column]==0){
+                                            bed[row][column] = 1;
+                                            doctorCapacityCount8++;
+                                            x++;
+                                            Patient p1 = new Patient(PName,PAge,PNumber,Pgender,FirstID,PID,PDisease,PEmergency,confirmDoctor,row,column);
+                                            patients.add(p1);
+                                            System.out.println("You have successfully register");
+                                            break;
+                                        }
+                                        else if(bed[row][column]==1){
+                                            System.out.println("thats bed already occupied");
+                                        }
+                                        else{
+                                            System.out.println("You have enter invalid row or column ,try again");
+                                        }
+                                    }
+
+                                    System.out.println();
                                 }
                                 else{
                                     System.out.println("Please try later already patients appointed");
@@ -416,7 +618,7 @@ public class main {
                                     String confirmDoctor = Doctors.get(8);
                                     System.out.println("You have appointed to " + confirmDoctor);
                                     for(int i = 0;i<wards;i++){
-                                        System.out.print("Row - " + i);
+                                        System.out.print("Row - " + i  + "  ");
                                         for(int j = 0;j<beds;j++){
                                             if(bed[i][j]==0){
                                                 System.out.print("Available "  + "  ");
@@ -427,9 +629,29 @@ public class main {
                                         }
                                         System.out.println();
                                     }
-                                    System.out.println("You have successfully register");
-                                    doctorCapacityCount9++;
-                                    x++;
+                                    while(true){
+                                        System.out.print("Enter the no of row where which bed you want to occupied: ");
+                                        int row = input.nextInt();
+                                        System.out.print("Enter the no of column where which bed you want to occupied (start with 0) :");
+                                        int column = input.nextInt();
+                                        if(bed[row][column]==0){
+                                            bed[row][column] = 1;
+                                            doctorCapacityCount9++;
+                                            x++;
+                                            Patient p1 = new Patient(PName,PAge,PNumber,Pgender,FirstID,PID,PDisease,PEmergency,confirmDoctor,row,column);
+                                            patients.add(p1);
+                                            System.out.println("You have successfully register");
+                                            break;
+                                        }
+                                        else if(bed[row][column]==1){
+                                            System.out.println("thats bed already occupied");
+                                        }
+                                        else{
+                                            System.out.println("You have enter invalid row or column ,try again");
+                                        }
+                                    }
+
+                                    System.out.println();
                                 }
                                 else{
                                     System.out.println("Please try later already patients appointed");
@@ -441,7 +663,7 @@ public class main {
                                     String confirmDoctor = Doctors.get(9);
                                     System.out.println("You have appointed to " + confirmDoctor);
                                     for(int i = 0;i<wards;i++){
-                                        System.out.print("Row - " + i);
+                                        System.out.print("Row - " + i  + "  ");
                                         for(int j = 0;j<beds;j++){
                                             if(bed[i][j]==0){
                                                 System.out.print("Available "  + "  ");
@@ -452,9 +674,35 @@ public class main {
                                         }
                                         System.out.println();
                                     }
-                                    System.out.println("You have successfully register");
-                                    doctorCapacityCount10++;
-                                    x++;
+                                    while(true){
+                                        System.out.print("Enter the no of row where which bed you want to occupied: ");
+                                        int row = input.nextInt();
+                                        if(row>1){
+                                            break;
+                                        }
+                                        System.out.print("Enter the no of column where which bed you want to occupied (start with 0) :");
+                                        int column = input.nextInt();
+                                        if(column>6){
+                                            break;
+                                        }
+                                        if(bed[row][column]==0){
+                                            bed[row][column] = 1;
+                                            doctorCapacityCount10++;
+                                            x++;
+                                            Patient p1 = new Patient(PName,PAge,PNumber,Pgender,FirstID,PID,PDisease,PEmergency,confirmDoctor,row,column);
+                                            patients.add(p1);
+                                            System.out.println("You have successfully register");
+                                            break;
+                                        }
+                                        else if(bed[row][column]==1){
+                                            System.out.println("thats bed already occupied");
+                                        }
+                                        else{
+                                            System.out.println("You have enter invalid row or column ,try again");
+                                        }
+                                    }
+
+                                    System.out.println();
                                 }
                                 else{
                                     System.out.println("Please try later already patients appointed");
@@ -463,24 +711,57 @@ public class main {
                             else{
                                 System.out.println("Invaild choice");
                             }
+                            break;
+                    case 5:
+                        for(int i = 0;i<patients.size();i++){
+                            Patient p = patients.get(i);
+                            p.displayPatientInformation();
+                        }
+                        break;
 
+                    case 10:
+                       for(int i = 0;i<Doctors.size();i++){
+                           for(int j = 0;j<patients.size();j++){
+                               if(Doctors.get(i).equalsIgnoreCase(patients.get(j).getAppointedDoctor())){
+                                   if(patients.get(j).getEmergencyStatus().equalsIgnoreCase("High")){
+                                       System.out.println(" Doctor's Name : " + Doctors.get(i) );
+                                       System.out.println();
+                                       patients.get(j).displayPatientInformation();
+                                   }
 
+                               }
+                           }
+                       }
+                        System.out.println();
+                        for(int i = 0;i<Doctors.size();i++){
+                            for(int j = 0;j<patients.size();j++){
+                                if(Doctors.get(i).equalsIgnoreCase(patients.get(j).getAppointedDoctor())){
+                                    if(patients.get(j).getEmergencyStatus().equalsIgnoreCase("Medium")){
+                                        System.out.println(" Doctor's Name : " + Doctors.get(i) );
+                                        System.out.println();
+                                        patients.get(j).displayPatientInformation();
+                                    }
 
+                                }
+                            }
+                        }
+                        System.out.println();
+                        for(int i = 0;i<Doctors.size();i++){
+                            for(int j = 0;j<patients.size();j++){
+                                if(Doctors.get(i).equalsIgnoreCase(patients.get(j).getAppointedDoctor())){
+                                    if(patients.get(j).getEmergencyStatus().equalsIgnoreCase("Low")){
+                                        System.out.println(" Doctor's Name : " + Doctors.get(i) );
+                                        System.out.println();
+                                        patients.get(j).displayPatientInformation();
+                                    }
 
-
-
-
-
-
-
-
-
-
-
-
-
+                                }
+                            }
+                        }
+                       break;
 
                 }
+
             }
 
         }
