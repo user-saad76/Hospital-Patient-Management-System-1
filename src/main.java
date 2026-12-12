@@ -58,31 +58,18 @@ class Patient extends Person {
     String getEmergencyStatus(){
         return EmergencyStatus;
     }
+    String getName(){
+        return name;
+    }
+    int getBedRow(){
+        return BedRow;
+    }
+    int getBedColumn(){
+        return BedColumn;
+    }
 
 }
-//class Doctor{
-//    private int DoctorID;
-//    private String name;
-//    private String Specialization;
-//    private int MaximumPatientCapacity;
-//    private int CurrentlyAssignedPatients;
-//
-//}
-//class Bed{
-//    private int BedID;
-//    private int WardNumber;
-//    private int BedNumber;
-//    private int AvailabilityStatus;
-//}
-//class Admission{
-//    private int AdmissionID;
-//    private String Patient;
-//    private String AssignedDoctor;
-//    private int WardNumber;
-//    private int BedNumber;
-//    private String AdmissionDate;
-//    private String DischargeStatus;
-//}
+
 
 
 
@@ -759,6 +746,23 @@ public class main {
                             }
                         }
                        break;
+
+                    case 11:
+                        input.nextLine();
+                        System.out.print("Enter the name you want to discharge : ");
+                        String dischargeName = input.nextLine();
+                        for(int j = 0;j<patients.size();j++){
+                            if(dischargeName.equalsIgnoreCase(patients.get(j).getName())){
+                               int setRow =  patients.get(j).getBedRow();
+                               int setColumn = patients.get(j).getBedColumn();
+                               bed[setRow][setColumn] = 0;
+                               patients.remove(j);
+                               System.out.println("You have discharge the patient.");
+
+
+                            }
+                        }
+                        break;
 
                 }
 
